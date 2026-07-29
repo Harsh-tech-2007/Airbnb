@@ -1,0 +1,82 @@
+<!-- Navbar -->
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center justify-between h-20 gap-4">
+
+            <a href="/" class="flex items-center gap-2 shrink-0">
+                <span class="text-3xl">🏠</span>
+                <h1 class="text-2xl font-bold text-rose-500 tracking-tight">
+                    Airbnb
+                </h1>
+            </a>
+
+            <div class="hidden md:flex items-center gap-2 bg-slate-100 rounded-full p-1">
+                <a href="/" class="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300
+                    <%= currentPage === 'home'
+                    ? 'bg-rose-500 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white hover:text-rose-500' %>">
+                    Home
+                </a>
+
+                <% if (isLoggedIn && user && user.userType === "user") { %>
+                    <a href="/homes" class="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300
+                    <%= currentPage === 'home-list'
+                    ? 'bg-rose-500 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white hover:text-rose-500' %>">
+                        Homes
+                    </a>
+
+                    <a href="/booking" class="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300
+                    <%= currentPage === 'booking'
+                    ? 'bg-rose-500 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white hover:text-rose-500' %>">
+                        Booking
+                    </a>
+
+                    <a href="/favourites" class="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300
+                    <%= currentPage === 'favourites'
+                    ? 'bg-rose-500 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white hover:text-rose-500' %>">
+                        Favourites
+                    </a>
+                <% } else if (isLoggedIn && user && user.userType === "host") { %>
+
+                    <a href="/host/Host-home" class="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300
+                    <%= currentPage === 'host-home'
+                    ? 'bg-rose-500 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white hover:text-rose-500' %>">
+                        host homes
+                    </a>
+                <% } %>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <% if (isLoggedIn && user && user.userType === "host") { %>
+                    <a href="/host/add-home"
+                        class="hidden sm:inline-flex bg-rose-500 hover:bg-rose-600 text-white px-5 py-2.5 rounded-full font-semibold shadow-lg shadow-rose-200 transition-all duration-300">
+                        Add home
+                    </a>
+                <% } %>
+
+                <% if(!isLoggedIn){%>
+                    <a href="/login"
+                        class="inline-flex items-center justify-center bg-slate-900 text-white px-4 py-2 rounded-full font-semibold hover:bg-slate-700 transition duration-200">
+                        Login
+                    </a>
+
+                    <a href="/signup"
+                        class="inline-flex items-center justify-center bg-rose-500 text-white px-4 py-2 rounded-full font-semibold hover:bg-rose-600 transition duration-200">
+                        Sign up
+                    </a>
+                <% } else { %>
+                    <form action="/logout" method="POST">
+                        <button class="inline-flex items-center justify-center bg-slate-900 text-white px-4 py-2 rounded-full font-semibold hover:bg-slate-700 transition duration-200">
+                            Logout
+                        </button>
+                    </form>
+                <% }%>
+            </div>
+
+        </div>
+    </div>
+</nav>
